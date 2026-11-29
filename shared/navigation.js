@@ -5,8 +5,8 @@
   const path = location.pathname.slice(root.pathname.length).replace(/index\.html$/, '').replace(/\/$/, '');
   const [module, page = ''] = path.split('/');
   const modules = {
-    'Mini-Ligue': [['','🏠 Accueil'],['Infos','ℹ️ Infos'],['Dashboards','📊 Voir classements & résultats'],['Saisie','✏️ Saisir un résultat'],['SignInSignOut',"👤 S’inscrire / Se désinscrire"],['RGPD','🛡️ RGPD']],
-    'Tournois': [['','🏠 Accueil']]
+    'Mini-Ligue': [['Infos','ℹ️ Infos'],['Dashboards','📊 Voir classements & résultats'],['Saisie','✏️ Saisir un résultat'],['SignInSignOut',"👤 S’inscrire / Se désinscrire"],['RGPD','🛡️ RGPD']],
+    'Tournois': [['','ℹ️ Infos']]
   };
   if (!Object.hasOwn(modules,module)) return;
   const url = p => new URL(p,root).href;
@@ -19,9 +19,9 @@
   };
   mount.innerHTML = `<header class="ml-topbar"><div class="ml-header-main"><div class="ml-header-text"><h1 class="ml-title">TC Thonon Squash</h1><div class="ml-subtitle"></div></div><img class="ml-logo" alt="TC Thonon Squash"></div></header><nav class="module-nav" aria-label="Navigation principale"><div class="module-nav-inner"></div></nav><nav class="ml-nav"><div class="ml-nav-inner"></div></nav>`;
   mount.querySelector('.ml-subtitle').textContent = module;
-  mount.querySelector('.ml-logo').src = url('Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png');
+  mount.querySelector('.ml-logo').src = url('assets/icons/TC-Thonon-Squash-Logo.png');
   const main = mount.querySelector('.module-nav-inner');
-  for (const [name,label] of [['Mini-Ligue','🏆 Mini-Ligue'],['Tournois','🎾 Tournois']]) main.append(link(label,name+'/',name===module,'module-nav-btn','true'));
+  for (const [name,label] of [['Mini-Ligue','🏆 Mini-Ligue'],['Tournois','🎾 Tournois']]) main.append(link(label,name==='Mini-Ligue'?'Mini-Ligue/Infos/':name+'/',name===module,'module-nav-btn','true'));
   const sub = mount.querySelector('.ml-nav-inner');
   sub.parentElement.setAttribute('aria-label','Navigation '+module);
   sub.classList.toggle('single',modules[module].length===1);

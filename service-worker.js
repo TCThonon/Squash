@@ -1,7 +1,6 @@
 
-const CACHE_NAME = "tc-thonon-pwa-v22";
+const CACHE_NAME = "tc-thonon-pwa-v23";
 const BASE = "/Squash/";
-const ML = BASE + "Mini-Ligue/";
 
 const FILES_TO_CACHE = [
   "/Squash/",
@@ -25,17 +24,17 @@ const FILES_TO_CACHE = [
   "/Squash/shared/navigation.js",
   "/Squash/shared/navigation.css",
   "/Squash/manifest.webmanifest",
-  "/Squash/Mini-Ligue/assets/images/home.png",
-  "/Squash/Mini-Ligue/assets/icons/icon-192.png",
-  "/Squash/Mini-Ligue/assets/icons/icon-512.png",
-  "/Squash/Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png"
+  "/Squash/assets/images/Mini-Ligue/home.png",
+  "/Squash/assets/icons/icon-192.png",
+  "/Squash/assets/icons/icon-512.png",
+  "/Squash/assets/icons/TC-Thonon-Squash-Logo.png"
 ];
 
 // Installation : sauvegarder les fichiers essentiels.
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(FILES_TO_CACHE))
+      .then(cache => cache.addAll(FILES_TO_CACHE.map(url => new Request(url, {cache: "reload"}))))
       .then(() => self.skipWaiting())
   );
 });
