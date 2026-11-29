@@ -1,324 +1,67 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f17">
-
   <title>TC Thonon Squash - Tournois</title>
-
-  <link rel="icon" type="image/png"
-        href="../../Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png">
-
+  <link rel="icon" type="image/png" href="../Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png">
+  
   <style>
-    * {
-      box-sizing: border-box;
-    }
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.6}
+.ml-topbar{background:#0b0f17;color:#fff;padding:20px 28px 18px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.ml-header-main{display:flex;align-items:center;justify-content:space-between;gap:24px}.ml-header-text{min-width:0;flex:1}
+.ml-title{margin:0;font-size:clamp(23px,3.2vw,42px);line-height:1.12;letter-spacing:-.03em}
+.ml-subtitle{margin-top:6px;font-size:19px;font-weight:600;color:#cbd5e1}
+.ml-logo{width:82px;height:82px;object-fit:contain;flex-shrink:0}
+.module-nav{background:#1e293b;padding:12px 28px}
+.module-nav-inner{max-width:1450px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module-nav-btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px;border:1px solid #475569;border-radius:10px;background:#334155;color:#fff;font-size:16px;font-weight:800;text-decoration:none;text-align:center;transition:background .15s ease}
+.module-nav-btn:hover{background:#475569}.module-nav-btn.active{background:#fff;color:#0f172a;border-color:#fff}
+.ml-nav{background:#fff;border-bottom:1px solid #dbe3ec;padding:14px 28px}
+.ml-nav-inner{max-width:1450px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ml-nav-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:10px 12px;border:1px solid #dbe3ec;border-radius:10px;background:#f1f5f9;color:#334155;font-family:inherit;font-size:13px;font-weight:800;line-height:1.3;text-align:center;text-decoration:none;transition:background .15s ease}
+.ml-nav-btn:hover{background:#e2e8f0}.ml-nav-btn.active{background:#111827;border-color:#111827;color:#fff}
+.ml-nav-btn:focus-visible,.module-nav-btn:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+.app{width:100%;max-width:760px;margin:auto;padding:18px}.card{background:white;border-radius:18px;padding:60px 26px;box-shadow:0 7px 25px rgba(0,0,0,.08);text-align:center}
+.home-image{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;object-fit:contain}
+.footer{margin:18px 0 4px;text-align:center;color:#94a3b8;font-size:12px}
+@media(min-width:621px) and (max-width:950px){.ml-nav-inner{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.ml-topbar{padding:16px 14px}.ml-title{font-size:23px}.ml-subtitle{font-size:16px}.ml-logo{width:58px;height:58px}.ml-header-main{gap:12px}.module-nav{padding:10px 14px}.module-nav-inner{gap:8px}.module-nav-btn{min-height:44px;font-size:14px;padding:10px 7px}.ml-nav{padding:12px 14px}.ml-nav-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ml-nav-btn{font-size:12px;padding:10px 7px}.app{padding:12px}.card{padding:55px 17px}}
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      line-height: 1.6;
-    }
-
-    .ml-topbar {
-      background: #0b0f17;
-      color: #fff;
-      padding: 20px 28px 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.12);
-    }
-
-    .ml-header-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .ml-header-text {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .ml-title {
-      margin: 0;
-      font-size: clamp(23px, 3.2vw, 42px);
-      line-height: 1.12;
-      letter-spacing: -.03em;
-    }
-
-    .ml-subtitle {
-      margin-top: 6px;
-      font-size: 19px;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-
-    .ml-logo {
-      width: 82px;
-      height: 82px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    /* Menu principal */
-    .module-nav {
-      background: #1e293b;
-      padding: 12px 28px;
-    }
-
-    .module-nav-inner {
-      max-width: 1450px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .module-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      background: #334155;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-      transition: background .15s ease;
-    }
-
-    .module-nav-btn:hover {
-      background: #475569;
-    }
-
-    .module-nav-btn.active {
-      background: #fff;
-      color: #0f172a;
-      border-color: #fff;
-    }
-
-    /* Sous-menu Tournois */
-    .ml-nav {
-      background: #fff;
-      border-bottom: 1px solid #dbe3ec;
-      padding: 14px 28px;
-    }
-
-    .ml-nav-inner {
-      max-width: 1450px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .ml-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1px solid #dbe3ec;
-      border-radius: 10px;
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.3;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .ml-nav-btn:hover {
-      background: #e2e8f0;
-    }
-
-    .ml-nav-btn.active {
-      background: #111827;
-      border-color: #111827;
-      color: #fff;
-    }
-
-    .ml-nav-btn:focus-visible,
-    .module-nav-btn:focus-visible {
-      outline: 2px solid #2563eb;
-      outline-offset: 3px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 760px;
-      margin: auto;
-      padding: 18px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 7px 25px rgba(0,0,0,.08);
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 22px;
-    }
-
-    p {
-      font-size: 15px;
-      color: #334155;
-    }
-
-    .footer {
-      margin: 18px 0 4px;
-      text-align: center;
-      color: #94a3b8;
-      font-size: 12px;
-    }
-
-    @media (max-width: 620px) {
-      .ml-topbar {
-        padding: 16px 14px;
-      }
-
-      .ml-title {
-        font-size: 23px;
-      }
-
-      .ml-subtitle {
-        font-size: 16px;
-      }
-
-      .ml-logo {
-        width: 58px;
-        height: 58px;
-      }
-
-      .ml-header-main {
-        gap: 12px;
-      }
-
-      .module-nav {
-        padding: 10px 14px;
-      }
-
-      .module-nav-inner {
-        gap: 8px;
-      }
-
-      .module-nav-btn {
-        min-height: 44px;
-        font-size: 14px;
-        padding: 10px 7px;
-      }
-
-      .ml-nav {
-        padding: 12px 14px;
-      }
-
-      .ml-nav-btn {
-        font-size: 12px;
-      }
-
-      .app {
-        padding: 12px;
-      }
-
-      .card {
-        padding: 20px 17px;
-      }
-    }
+.ml-nav-inner{grid-template-columns:minmax(0,1fr)}
+.card{padding:26px;text-align:left}h2{margin:0 0 14px;font-size:22px}p{font-size:15px;color:#334155}@media(max-width:620px){.card{padding:20px 17px}}
   </style>
 </head>
-
 <body>
-
-  <!-- HEADER -->
   <header class="ml-topbar">
     <div class="ml-header-main">
-
       <div class="ml-header-text">
-        <h1 class="ml-title">
-          TC Thonon Squash
-        </h1>
-
-        <div class="ml-subtitle">
-          Tournois
-        </div>
+        <h1 class="ml-title">TC Thonon Squash</h1>
+        <div class="ml-subtitle">Tournois</div>
       </div>
-
-      <img
-        class="ml-logo"
-        src="../../Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png"
-        alt="TC Thonon Squash">
-
+      <img class="ml-logo" src="../Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png" alt="TC Thonon Squash">
     </div>
   </header>
-
-  <!-- MENU PRINCIPAL -->
-  <nav class="module-nav"
-       aria-label="Navigation principale">
-
+  <nav class="module-nav" aria-label="Navigation principale">
     <div class="module-nav-inner">
-
-      <a class="module-nav-btn"
-         href="../../Mini-Ligue/">
-        🏆 Mini-Ligue
-      </a>
-
-      <a class="module-nav-btn active"
-         aria-current="true"
-         href="./">
-        🎾 Tournois
-      </a>
-
+      <a class="module-nav-btn" href="../Mini-Ligue/">🏆 Mini-Ligue</a>
+      <a class="module-nav-btn active" aria-current="true" href="./">🎾 Tournois</a>
     </div>
   </nav>
-
-  <!-- SOUS-MENU TOURNOIS -->
-  <nav class="ml-nav"
-       aria-label="Navigation Tournois">
-
+  <nav class="ml-nav" aria-label="Navigation Tournois">
     <div class="ml-nav-inner">
-
-      <a class="ml-nav-btn active"
-         aria-current="page"
-         href="./">
-        ℹ️ Infos
-      </a>
-
+      <a class="ml-nav-btn active" aria-current="page" href="./">🏠 Accueil</a>
     </div>
   </nav>
-
-  <!-- CONTENU -->
   <main class="app">
     <div class="card">
-
       <h2>Tournois internes</h2>
-
-      <p>
-        Retrouvez prochainement les informations
-        relatives aux tournois internes et aux
-        événements organisés par le TC Thonon Squash.
-      </p>
-
+      <p>Retrouvez prochainement les informations relatives aux tournois internes et aux événements organisés par le TC Thonon Squash.</p>
     </div>
-
-    <div class="footer">
-      TC Thonon Squash · Tournois
-    </div>
+    <div class="footer">TC Thonon Squash · Tournois</div>
   </main>
-
+  
 </body>
 </html>
