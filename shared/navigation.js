@@ -6,7 +6,7 @@
   const [module, page = ''] = path.split('/');
   const modules = {
     'Mini-Ligue': [['Infos','ℹ️ Infos'],['Dashboards','📊 Voir classements & résultats'],['Saisie','✏️ Saisir un résultat'],['SignInSignOut',"👤 S’inscrire / Se désinscrire"],['RGPD','🛡️ RGPD']],
-    'Tournois': [['','ℹ️ Infos']]
+    'Tournois': [['','ℹ️ Infos'],['SignInSignOut','👤 S’inscrire / Se désinscrire']]
   };
   if (!Object.hasOwn(modules,module)) return;
   const url = p => new URL(p,root).href;

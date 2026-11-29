@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f17">
+  <title>TC Thonon Squash — Tournois — Inscription et Désinscription</title>
+  <link rel="icon" type="image/png" href="/Squash/assets/icons/TC-Thonon-Squash-Logo.png">
+  <link rel="apple-touch-icon" href="/Squash/assets/icons/icon-192.png">
+  <link rel="manifest" href="/Squash/manifest.webmanifest">
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.6}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    .app{width:100%;max-width:760px;margin:auto;padding:18px}.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 7px 25px rgba(0,0,0,.08)}
+    .intro{margin:0 0 22px;font-size:15px;color:#334155}.form-field{margin:0 0 20px}
+    .form-field label{display:block;margin-bottom:7px;font-weight:800;font-size:14px}
+    .form-field select,.form-field input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#0f172a}
+    .form-field select:focus,.form-field input:focus{outline:2px solid #2563eb;outline-offset:1px}
+    .submit-btn{width:100%;border:0;border-radius:10px;padding:14px;background:#111827;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+    .submit-btn:disabled{opacity:.55;cursor:not-allowed}
+    .form-message{margin-top:16px;padding:12px;border-radius:10px;font-weight:700;display:none}
+    .form-message.ok{display:block;background:#dcfce7;color:#166534}.form-message.error{display:block;background:#fee2e2;color:#991b1b}
+    .form-message.info{display:block;background:#dbeafe;color:#1e40af}
+    .privacy{font-size:12px;color:#64748b;margin:-10px 0 20px}.privacy a{color:#2563eb}
+    .footer{margin:18px 0 4px;text-align:center;color:#94a3b8;font-size:12px}
+    
+    @media (max-width:620px){.app{padding:12px}.card{padding:20px 17px}}
+
+  </style>
+  <link rel="stylesheet" href="/Squash/shared/navigation.css">
+  <script src="/Squash/shared/navigation.js" defer></script>
+</head>
+<body>
+  <div id="site-navigation"></div>
+<main class="app"><div class="card">
+    <p class="intro">Demandez votre inscription ou votre désinscription à un tournoi interne. Votre demande sera examinée par la commission squash.</p>
+    <form id="formInscription">
+      <div class="form-field"><label for="tournoi">Tournoi *</label><select id="tournoi" name="tournoi" required disabled><option value="">Chargement des tournois…</option></select></div>
+      <div class="form-field"><label for="demande">Votre demande *</label><select id="demande" name="demande" required><option value="" selected disabled>Choisir une demande</option><option value="Inscription">Inscription</option><option value="Désinscription">Désinscription</option></select></div>
+      <div class="form-field"><label for="email">Votre adresse e-mail *</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="joueur@exemple.fr" required></div>
+      <p class="privacy">Votre adresse e-mail est utilisée pour le traitement de votre demande. <a href="/Squash/Mini-Ligue/RGPD/">Informations RGPD</a>.</p>
+      <div class="form-field"><label for="niveau">Votre niveau *</label><select id="niveau" name="niveau" required><option value="" selected disabled>Choisir votre niveau</option><option value="Compétition 1/2">Compétition 1/2</option><option value="Compétition 3/4">Compétition 3/4</option><option value="Compétition 5">Compétition 5</option><option value="Loisir Intermédiaire">Loisir Intermédiaire</option><option value="Loisir Débutant">Loisir Débutant</option></select></div>
+      <button id="btnEnvoyer" class="submit-btn" type="submit">Envoyer ma demande</button>
+      <div id="messageFormulaire" class="form-message" role="status" aria-live="polite"></div>
+    </form>
+  </div><div class="footer">TC Thonon Squash · Tournois · Inscription et Désinscription</div></main>
+<script>
+  'use strict';
+  const API_URL = 'PLACEHOLDER_API_TOURNOIS';
+  const form = document.getElementById('formInscription');
+  const button = document.getElementById('btnEnvoyer');
+  const message = document.getElementById('messageFormulaire');
+  let submitting = false;
+  let ready = false;
+  const tournoi = document.getElementById('tournoi');
+  async function loadTournois() {
+    ready = false; tournoi.disabled = true; button.disabled = true;
+    tournoi.replaceChildren(new Option('Chargement des tournois…', ''));
+    try {
+      if (API_URL.includes('PLACEHOLDER')) throw new Error('API Tournois à configurer.');
+      const res = await fetch(API_URL + '?action=tournois&t=' + Date.now(), {cache:'no-store'});
+      const data = await res.json();
+      if (!res.ok || !data.success || !Array.isArray(data.tournois)) throw new Error('Liste indisponible.');
+      tournoi.replaceChildren(new Option(data.tournois.length ? 'Choisir un tournoi' : 'Aucun tournoi ouvert', ''));
+      for (const t of data.tournois) tournoi.add(new Option(t.nom + (t.du && t.au ? ' — ' + t.du + ' au ' + t.au : ''), t.nom));
+      ready = data.tournois.length > 0;
+      tournoi.disabled = !ready;
+    } catch (err) { tournoi.replaceChildren(new Option('Liste indisponible', '')); showMessage(err.message, 'error'); }
+    onlineState();
+  }
+  function showMessage(text, type) { message.textContent = text; message.className = 'form-message ' + type; }
+  function onlineState() {
+    if (!navigator.onLine) {
+      button.disabled = true;
+      if (!submitting) showMessage('Mode hors ligne : reconnectez-vous à Internet pour envoyer votre demande.', 'info');
+    } else if (!submitting) {
+      button.disabled = !ready;
+      if (message.classList.contains('info')) { message.className = 'form-message'; message.textContent = ''; }
+    }
+  }
+  window.addEventListener('online', () => { if (!submitting) loadTournois(); });
+  window.addEventListener('offline', onlineState);
+  onlineState();
+  loadTournois();
+
+  function requestId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  }
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  async function recorded(id) {
+    const url = API_URL + '?action=status&requestId=' + encodeURIComponent(id) + '&t=' + Date.now();
+    const res = await fetch(url, {cache: 'no-store', redirect: 'follow'});
+    if (!res.ok) throw new Error('Statut HTTP ' + res.status);
+    const data = await res.json();
+    if (!data.success || data.environnement !== 'PROD') throw new Error('Réponse de statut invalide.');
+    if (data.error) return {error:data.error};
+    return data.recorded === true;
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submitting || !ready || !form.reportValidity()) return;
+    if (!navigator.onLine) { onlineState(); return; }
+    if (API_URL.includes('PLACEHOLDER')) { showMessage('Configuration incomplète : renseigner l’URL de l’API dans index.html.', 'error'); return; }
+    submitting = true;
+    button.disabled = true;
+    button.textContent = 'Envoi en cours…';
+    showMessage('Transmission de la demande…', 'info');
+    const id = requestId();
+    const params = new URLSearchParams({
+      action: 'submit', requestId: id, tournoi: tournoi.value,
+      demande: document.getElementById('demande').value,
+      email: document.getElementById('email').value.trim(),
+      niveau: document.getElementById('niveau').value
+    });
+    let networkError = null;
+    try {
+      // Simple request : pas de preflight CORS. La réponse POST reste opaque.
+      await fetch(API_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: params});
+    } catch (err) { networkError = err; }
+    let confirmed = false;
+    let verified = false;
+    let rejection = null;
+    for (let attempt = 0; attempt < 7 && !confirmed && !rejection; attempt++) {
+      await delay(attempt === 0 ? 900 : 1300);
+      try { const result = await recorded(id); rejection = result && result.error; confirmed = result === true; verified = true; }
+      catch (err) { console.warn('Vérification impossible', err); }
+    }
+    if (confirmed) {
+      form.reset();
+      showMessage('Votre demande a bien été enregistrée. Elle sera examinée par la commission squash.', 'ok');
+    } else if (rejection) {
+      showMessage(rejection, 'error');
+    } else if (verified) {
+      showMessage('Demande non confirmée. Vérifiez auprès de la commission avant de réessayer (limite de 5 demandes par jour).', 'error');
+    } else {
+      showMessage('Impossible de confirmer la réception de votre demande. Vérifiez votre connexion et contactez la commission avant de recommencer.', 'error');
+    }
+    if (networkError) console.warn('Envoi POST :', networkError);
+    submitting = false;
+    button.textContent = 'Envoyer ma demande';
+    await loadTournois();
+  });
+</script>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/Squash/service-worker.js").catch(console.warn));</script>
+</body></html>
