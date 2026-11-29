@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "tc-thonon-pwa-v26";
+const CACHE_NAME = "tc-thonon-pwa-v27";
 const BASE = "/Squash/";
 
 const FILES_TO_CACHE = [
@@ -29,7 +29,8 @@ const FILES_TO_CACHE = [
   "/Squash/assets/images/Mini-Ligue/home.png",
   "/Squash/assets/icons/icon-192.png",
   "/Squash/assets/icons/icon-512.png",
-  "/Squash/assets/icons/TC-Thonon-Squash-Logo.png"
+  "/Squash/assets/icons/TC-Thonon-Squash-Logo.png",
+  "/Squash/assets/icons/TC-Thonon-Squash-Logo.png?v=27"
 ];
 
 // Installation : sauvegarder les fichiers essentiels.
