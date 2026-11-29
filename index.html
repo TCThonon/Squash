@@ -1,392 +1,68 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f17">
-
-  <title>TC Thonon Squash - Mini-Ligue</title>
-
-  <!-- Configuration PWA -->
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" href="./assets/icons/TC-Thonon-Squash-Logo.png">
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
-
-  <meta name="apple-mobile-web-app-capable"
-        content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style"
-        content="black-translucent">
-
+  <title>TC Thonon Squash - Portail du club</title>
+  <link rel="icon" type="image/png" href="./Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png">
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      line-height: 1.6;
-    }
-
-    /* Bandeau supérieur */
-    .ml-topbar {
-      background: #0b0f17;
-      color: #fff;
-      padding: 20px 28px 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.12);
-    }
-
-    .ml-header-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .ml-header-text {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .ml-title {
-      margin: 0;
-      font-size: clamp(23px, 3.2vw, 42px);
-      line-height: 1.12;
-      letter-spacing: -.03em;
-    }
-
-    .ml-subtitle {
-      margin-top: 6px;
-      font-size: 19px;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-
-    .ml-logo {
-      width: 82px;
-      height: 82px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    /* Menu principal : Mini-Ligue / Tournois */
-    .module-nav {
-      background: #1e293b;
-      padding: 12px 28px;
-    }
-
-    .module-nav-inner {
-      max-width: 1450px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .module-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      background: #334155;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-      transition: background .15s ease;
-    }
-
-    .module-nav-btn:hover {
-      background: #475569;
-    }
-
-    .module-nav-btn.active {
-      background: #fff;
-      color: #0f172a;
-      border-color: #fff;
-    }
-
-    /* Sous-menu du module */
-    .ml-nav {
-      background: #fff;
-      border-bottom: 1px solid #dbe3ec;
-      padding: 14px 28px;
-    }
-
-    .ml-nav-inner {
-      max-width: 1450px;
-      margin: auto;
-      display: grid;
-      grid-template-columns:
-        repeat(6, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .ml-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1px solid #dbe3ec;
-      border-radius: 10px;
-      background: #f1f5f9;
-      color: #334155;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.3;
-      text-align: center;
-      text-decoration: none;
-      transition: background .15s ease;
-    }
-
-    .ml-nav-btn:hover {
-      background: #e2e8f0;
-    }
-
-    .ml-nav-btn.active {
-      background: #111827;
-      border-color: #111827;
-      color: #fff;
-    }
-
-    .ml-nav-btn:focus-visible,
-    .module-nav-btn:focus-visible {
-      outline: 2px solid #2563eb;
-      outline-offset: 3px;
-    }
-
-    /* Accueil */
-    .app {
-      width: 100%;
-      max-width: 760px;
-      margin: auto;
-      padding: 18px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 18px;
-      padding: 60px 26px;
-      box-shadow: 0 7px 25px rgba(0,0,0,.08);
-      text-align: center;
-    }
-
-    .home-title {
-      margin: 0;
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.25;
-      letter-spacing: -.03em;
-      color: #0f172a;
-    }
-
-    .home-image {
-      display: block;
-      width: 100%;
-      max-width: 600px;
-      height: auto;
-      margin: 0 auto;
-      object-fit: contain;
-    }
-
-    .footer {
-      margin: 18px 0 4px;
-      text-align: center;
-      color: #94a3b8;
-      font-size: 12px;
-    }
-
-    /* Tablettes */
-    @media (min-width: 621px) and (max-width: 950px) {
-      .ml-nav-inner {
-        grid-template-columns:
-          repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    /* Mobiles */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.6; }
+    .topbar { background: #0b0f17; color: white; padding: 20px 28px 18px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .header-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    h1 { margin: 0; font-size: clamp(23px, 3.2vw, 42px); line-height: 1.12; letter-spacing: -.03em; }
+    .subtitle { margin-top: 6px; font-size: 19px; font-weight: 600; color: #cbd5e1; }
+    .logo { width: 82px; height: 82px; object-fit: contain; flex-shrink: 0; }
+    .app { max-width: 900px; margin: auto; padding: 40px 18px 18px; text-align: center; }
+    h2 { margin: 0; font-size: 30px; letter-spacing: -.03em; }
+    .intro { color: #64748b; margin: 6px 0 28px; }
+    .modules { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .card { display: flex; flex-direction: column; align-items: center; padding: 32px 24px 24px; background: white; border: 1px solid #dbe3ec; border-radius: 18px; box-shadow: 0 7px 25px rgba(0,0,0,.08); text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.13); }
+    .card:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+    .module-icon { width: 52px; height: 52px; color: #334155; margin-bottom: 14px; }
+    .card h3 { margin: 0; font-size: 25px; }
+    .card p { color: #64748b; font-size: 15px; margin: 8px 0 24px; flex: 1; }
+    .access { width: 100%; background: #0b0f17; color: white; border-radius: 10px; padding: 12px; font-weight: 800; }
+    .footer { margin: 24px 0 4px; color: #94a3b8; font-size: 12px; }
     @media (max-width: 620px) {
-      .ml-topbar {
-        padding: 16px 14px;
-      }
-
-      .ml-title {
-        font-size: 23px;
-      }
-
-      .ml-subtitle {
-        font-size: 16px;
-      }
-
-      .ml-logo {
-        width: 58px;
-        height: 58px;
-      }
-
-      .ml-header-main {
-        gap: 12px;
-      }
-
-      .module-nav {
-        padding: 10px 14px;
-      }
-
-      .module-nav-inner {
-        gap: 8px;
-      }
-
-      .module-nav-btn {
-        min-height: 44px;
-        font-size: 14px;
-        padding: 10px 7px;
-      }
-
-      .ml-nav {
-        padding: 12px 14px;
-      }
-
-      .ml-nav-inner {
-        grid-template-columns:
-          repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .ml-nav-btn {
-        font-size: 12px;
-        padding: 10px 7px;
-      }
-
-      .app {
-        padding: 12px;
-      }
-
-      .card {
-        padding: 55px 17px;
-      }
+      .topbar { padding: 16px 14px; }
+      .header-main { gap: 12px; }
+      .logo { width: 58px; height: 58px; }
+      .subtitle { font-size: 16px; }
+      .app { padding: 24px 14px 14px; }
+      .modules { grid-template-columns: 1fr; gap: 14px; }
+      .card { padding: 24px 20px 20px; }
     }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
   </style>
 </head>
-
 <body>
-
-  <!-- HEADER -->
-  <header class="ml-topbar">
-    <div class="ml-header-main">
-      <div class="ml-header-text">
-
-        <h1 class="ml-title">
-          TC Thonon Squash
-        </h1>
-
-        <div class="ml-subtitle">
-          Mini-Ligue
-        </div>
-
-      </div>
-
-      <img
-        class="ml-logo"
-        src="./assets/icons/TC-Thonon-Squash-Logo.png"
-        alt="TC Thonon Squash">
+  <header class="topbar">
+    <div class="header-main">
+      <div><h1>TC Thonon Squash</h1><div class="subtitle">Portail du club</div></div>
+      <img class="logo" src="./Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png" alt="TC Thonon Squash">
     </div>
   </header>
-
-  <!-- MENU PRINCIPAL -->
-  <nav class="module-nav"
-       aria-label="Navigation principale">
-
-    <div class="module-nav-inner">
-
-      <a class="module-nav-btn active"
-         aria-current="true"
-         href="./">
-        🏆 Mini-Ligue
-      </a>
-
-      <a class="module-nav-btn"
-         href="../Tournois/Infos/">
-        🎾 Tournois
-      </a>
-
-    </div>
-  </nav>
-
-  <!-- SOUS-MENU MINI-LIGUE -->
-  <nav class="ml-nav"
-       aria-label="Navigation Mini-Ligue">
-
-    <div class="ml-nav-inner">
-
-      <a class="ml-nav-btn active"
-         aria-current="page"
-         href="./">
-        🏠 Accueil
-      </a>
-
-      <a class="ml-nav-btn" href="./Infos/">
-        ℹ️ Infos
-      </a>
-
-      <a class="ml-nav-btn" href="./Dashboards/">
-        📊 Voir classements &amp; résultats
-      </a>
-
-      <a class="ml-nav-btn" href="./Saisie/">
-        ✏️ Saisir un résultat
-      </a>
-
-      <a class="ml-nav-btn" href="./SignInSignOut/">
-        👤 S'inscrire / Se désinscrire
-      </a>
-
-      <a class="ml-nav-btn" href="./RGPD/">
-        🛡️ RGPD
-      </a>
-
-    </div>
-  </nav>
-
-  <!-- ACCUEIL -->
   <main class="app">
-    <div class="card">
-      <img
-        class="home-image"
-        src="./assets/images/home.png"
-        alt="TC Thonon Squash - Mini-Ligue"
-      >
-    </div>
-
-    <div class="footer">
-      TC Thonon Squash · Mini-Ligue
-    </div>
+    <h2>Bienvenue</h2>
+    <p class="intro">Sélectionnez votre espace</p>
+    <nav class="modules" aria-label="Espaces du club">
+      <a class="card" href="./Mini-Ligue/">
+        <svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4"/></svg>
+        <h3>Mini-Ligue</h3>
+        <p>Classements, résultats et inscriptions</p>
+        <span class="access">Accéder →</span>
+      </a>
+      <a class="card" href="./Tournois/">
+        <svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2M14 17h2"/></svg>
+        <h3>Tournois</h3>
+        <p>Tournois internes et événements du club</p>
+        <span class="access">Accéder →</span>
+      </a>
+    </nav>
+    <footer class="footer">TC Thonon Squash</footer>
   </main>
-
-  <!-- SERVICE WORKER -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker
-          .register("./service-worker.js")
-          .catch(error => {
-            console.error(
-              "Erreur Service Worker :",
-              error
-            );
-          });
-      });
-    }
-  </script>
-
 </body>
 </html>
