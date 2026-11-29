@@ -98,134 +98,47 @@
     }
 
     /* Bandeau supérieur */
-    .ml-topbar {
-      background: #0b0f17;
-      color: #fff;
-      padding: 20px 28px 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.12);
-    }
+    
 
-    .ml-header-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
+    
 
-    .ml-header-text {
-      min-width: 0;
-      flex: 1;
-    }
+    
 
-    .ml-brand {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      opacity: .72;
-    }
+    
 
-    .ml-title {
-      margin: 6px 0 0;
-      font-size: clamp(23px, 3.2vw, 42px);
-      line-height: 1.12;
-      letter-spacing: -.03em;
-    }
+    
 
-    .ml-logo {
-      width: 82px;
-      height: 82px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
+    
 
     /* Navigation */
-    .ml-nav {
-      background: #fff;
-      border-bottom: 1px solid #dbe3ec;
-      padding: 14px 28px;
-    }
+    
 
-    .ml-nav-inner {
-      max-width: 1450px;
-      margin: auto;
-      display: grid;
-      grid-template-columns:
-        repeat(6, minmax(0, 1fr));
-      gap: 10px;
-    }
+    
 
-    .ml-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-width: 0;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1px solid #dbe3ec;
-      border-radius: 10px;
-      background: #f1f5f9;
-      color: #334155;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.3;
-      text-align: center;
-      text-decoration: none;
-      transition: background .15s ease;
-    }
+    
 
-    .ml-nav-btn:hover {
-      background: #e2e8f0;
-    }
+    
 
-    .ml-nav-btn:focus-visible {
-      outline: 2px solid #2563eb;
-      outline-offset: 3px;
-    }
+    
 
     /* Tablettes */
-    @media (min-width: 621px) and (max-width: 950px) {
-      .ml-nav-inner {
-        grid-template-columns:
-          repeat(3, minmax(0, 1fr));
-      }
-    }
+    
 
     /* Mobiles */
-    @media (max-width: 620px) {
-      .ml-topbar {
-        padding: 16px 14px;
-      }
+    @media  (max-width: 620px) {
+      
 
-      .ml-title {
-        font-size: 23px;
-      }
+      
 
-      .ml-logo {
-        width: 58px;
-        height: 58px;
-      }
+      
 
-      .ml-header-main {
-        gap: 12px;
-      }
+      
 
-      .ml-nav {
-        padding: 12px 14px;
-      }
+      
 
-      .ml-nav-inner {
-        grid-template-columns:
-          repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
+      
 
-      .ml-nav-btn {
-        font-size: 12px;
-        padding: 10px 7px;
-      }
+      
 
       .app {
         padding: 12px;
@@ -239,62 +152,16 @@
         padding: 15px 0;
       }
     }
+
   </style>
+  <link rel="stylesheet" href="/Squash/shared/navigation.css">
+  <script src="/Squash/shared/navigation.js" defer></script>
 </head>
 
 <body>
 
   <!-- HEADER -->
-  <header class="ml-topbar">
-    <div class="ml-header-main">
-      <div class="ml-header-text">
-        <div class="ml-brand">
-          TC Thonon Squash
-        </div>
-        <h1 class="ml-title">
-          Mini-Ligue - Infos
-        </h1>
-      </div>
-
-      <img
-        class="ml-logo"
-        src="../assets/icons/TC-Thonon-Squash-Logo.png"
-        alt="TC Thonon Squash">
-    </div>
-  </header>
-
-  <!-- NAVIGATION -->
-  <nav class="ml-nav"
-       aria-label="Navigation Mini-Ligue">
-
-    <div class="ml-nav-inner">
-
-      <a class="ml-nav-btn" href="../">
-        🏠 Accueil
-      </a>
-
-      <a class="ml-nav-btn" href="./">
-        ℹ️ Infos
-      </a>
-
-      <a class="ml-nav-btn" href="../Dashboards/">
-        📊 Voir classements &amp; résultats
-      </a>
-
-      <a class="ml-nav-btn" href="../Saisie/">
-        ✏️ Saisir un résultat
-      </a>
-
-      <a class="ml-nav-btn" href="../SignInSignOut/">
-        👤 S'inscrire / Se désinscrire
-      </a>
-
-      <a class="ml-nav-btn" href="../RGPD/">
-        🛡️ RGPD
-      </a>
-
-    </div>
-  </nav>
+  <div id="site-navigation"></div>
 
   <!-- CONTENU -->
   <main class="app">
@@ -313,7 +180,7 @@
       
         <p>
           Vous pouvez soumettre une
-          <a href="https://tcthononsquash.github.io/Mini-Ligue/pwa/SignInSignOut/">
+          <a href="/Squash/Mini-Ligue/SignInSignOut/">
             demande d'inscription
           </a>
           depuis ce site internet.

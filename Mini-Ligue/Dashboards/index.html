@@ -54,7 +54,7 @@
     }
 
     .app {
-      min-height: 100vh;
+      min-height: 0;
     }
 
     .topbar {
@@ -67,15 +67,9 @@
 
     .header-main { display:flex; align-items:center; justify-content:space-between; gap:24px; }
     .header-text { min-width:0; flex:1; }
-    .header-logo { width:82px; height:82px; object-fit:contain; flex-shrink:0; }
+    
 
-    .brand {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      opacity: .72;
-    }
+    
 
     .top-line {
       display: flex;
@@ -117,39 +111,13 @@
     }
 
     /* Menu principal, sous le header noir */
-    .main-nav {
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      padding: 12px 28px;
-    }
+    
 
-    .nav-actions {
-      max-width: 1450px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-    }
+    
 
-    .saisie-btn {
-      display:flex; align-items:center; justify-content:center;
-      text-align:center; text-decoration:none; min-height:46px;
-      width: 100%;
-      border: 1px solid #dbe3ec;
-      border-radius: 10px;
-      padding: 12px 10px;
-      background: #f8fafc;
-      color: #111827;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background .15s ease, transform .15s ease;
-    }
+    
 
-    .saisie-btn:hover {
-      background: #e2e8f0;
-      transform: translateY(-1px);
-    }
+    
 
     .phase-select {
       border: 1px solid var(--line);
@@ -534,11 +502,9 @@
     }
 
 
-    @media (min-width:621px) and (max-width:950px) {
-      .nav-actions {grid-template-columns:repeat(3,minmax(0,1fr));}
-    }
+    
 
-    @media (max-width: 950px) {
+    @media  (max-width: 950px) {
 
       .hero {
         grid-template-columns: 1fr;
@@ -559,14 +525,15 @@
     }
 
 
-    @media (max-width: 620px) {
 
-      .main-nav { padding: 12px 14px; }
-      .nav-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .saisie-btn { font-size: 12px; padding: 11px 6px; }
+    @media  (max-width: 620px) {
+
+      
+      
+      
 
 
-      .header-logo { width:58px; height:58px; }
+      
       .header-main { gap:12px; }
 
       .topbar,
@@ -606,15 +573,19 @@
     }
 
 
+
     .pdf-phase-btn { border:0; border-radius:12px; padding:11px 17px; background:#172554; color:#fff; font-weight:850; cursor:pointer; white-space:nowrap; }
     .pdf-phase-btn:hover { background:#1d4ed8; }
     .pdf-phase-btn:disabled { opacity:.55; cursor:wait; }
   </style>
 
+  <link rel="stylesheet" href="/Squash/shared/navigation.css">
+  <script src="/Squash/shared/navigation.js" defer></script>
 </head>
 
 
 <body>
+<div id="site-navigation"></div>
 
 <div
   id="app"
@@ -761,10 +732,10 @@ function afficher(data) {
     <header class="topbar">
       <div class="header-main">
         <div class="header-text">
-          <div class="brand">TC Thonon Squash</div>
+          
           <div class="top-line">
             <h1>
-              MINI LIGUE · PHASE ${escapeHtml(data.phase)}
+              PHASE ${escapeHtml(data.phase)}
               · POULE ${escapeHtml(data.poule)}
             </h1>
             <div class="updated">
@@ -777,11 +748,6 @@ function afficher(data) {
             </div>
           </div>
         </div>
-        <img
-          class="header-logo"
-          src="../assets/icons/TC-Thonon-Squash-Logo.png"
-          alt="TC Thonon Squash"
-        >
       </div>
     </header>
 
@@ -892,18 +858,7 @@ function afficherNavigation(
 
   return `
 
-    <nav class="main-nav" aria-label="Navigation Mini-Ligue">
-      <div class="nav-actions">
-        <a class="saisie-btn" href="../">🏠 Accueil</a>
-        <a class="saisie-btn" href="../Infos/">ℹ️ Infos</a>
-        <a class="saisie-btn" href="./" aria-current="page">📊 Voir classements &amp; résultats</a>
-        <a class="saisie-btn" href="../Saisie/">✏️ Saisir un résultat</a>
-        <a class="saisie-btn" href="../SignInSignOut/">👤 S'inscrire / Se désinscrire</a>
-        <a class="saisie-btn" href="../RGPD/">🛡️ RGPD</a>
-      </div>
-    </nav>
-
-    <nav class="nav" aria-label="Sélection phase et poule">
+<nav class="nav" aria-label="Sélection phase et poule">
 
       <div class="nav-inner">
 

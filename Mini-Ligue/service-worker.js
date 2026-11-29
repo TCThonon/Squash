@@ -1,9 +1,12 @@
 
-const CACHE_NAME = "tc-thonon-pwa-v20";
-const BASE = "/Mini-Ligue/pwa/";
+const CACHE_NAME = "tc-thonon-pwa-v21";
+const BASE = "/Squash/Mini-Ligue/";
 
 const FILES_TO_CACHE = [
   BASE,
+  "/Squash/shared/navigation.js",
+  "/Squash/shared/navigation.css",
+  BASE + "assets/images/home.png",
   BASE + "index.html",
   BASE + "Infos/",
   BASE + "Infos/index.html",
@@ -56,7 +59,7 @@ self.addEventListener("fetch", event => {
   if (
     request.method !== "GET" ||
     url.origin !== self.location.origin ||
-    !url.pathname.startsWith(BASE)
+    !(url.pathname.startsWith(BASE) || url.pathname.startsWith("/Squash/shared/"))
   ) {
     return;
   }
