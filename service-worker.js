@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "tc-thonon-pwa-v33";
+const CACHE_NAME = "tc-thonon-pwa-v34";
 const BASE = "/Squash/";
 
 const FILES_TO_CACHE = [
@@ -23,6 +23,10 @@ const FILES_TO_CACHE = [
   "/Squash/Tournois/index.html",
   "/Squash/Tournois/Dashboards/",
   "/Squash/Tournois/Dashboards/index.html",
+  "/Squash/Tournois/Saisie/",
+  "/Squash/Tournois/Saisie/index.html",
+  "/Squash/Tournois/Saisie/Arbitrage/",
+  "/Squash/Tournois/Saisie/Arbitrage/index.html",
   "/Squash/Tournois/SignInSignOut/",
   "/Squash/Tournois/SignInSignOut/index.html",
   "/Squash/shared/navigation.js",
