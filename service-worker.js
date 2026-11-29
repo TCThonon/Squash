@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "tc-thonon-pwa-v34";
+const CACHE_NAME = "tc-thonon-pwa-v38";
 const BASE = "/Squash/";
 
 const FILES_TO_CACHE = [
