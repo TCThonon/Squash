@@ -6,7 +6,7 @@
 
   <meta charset="UTF-8">
   <meta name="theme-color" content="#0b0f17">
-  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="manifest" href="/Squash/manifest.webmanifest">
   <link rel="icon" type="image/png" href="../assets/icons/TC-Thonon-Squash-Logo.png">
   <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
 
@@ -1698,7 +1698,7 @@ function escapeJs(value) {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("../service-worker.js")
+    navigator.serviceWorker.register("/Squash/service-worker.js")
       .catch(error => console.warn("Service Worker :", error));
   });
 }

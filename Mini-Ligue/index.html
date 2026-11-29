@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f17">
   <title>TC Thonon Squash - Mini-Ligue</title>
   <link rel="icon" type="image/png" href="./assets/icons/TC-Thonon-Squash-Logo.png">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" href="/Squash/manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -49,7 +49,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
+        navigator.serviceWorker.register("/Squash/service-worker.js")
           .catch(error => console.error("Erreur Service Worker :", error));
       });
     }

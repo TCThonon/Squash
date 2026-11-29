@@ -10,7 +10,7 @@
   <title>TC Thonon Squash - Mini-Ligue - Infos</title>
 
   <!-- Configuration PWA -->
-  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="manifest" href="/Squash/manifest.webmanifest">
   <link rel="icon" type="image/png" href="../assets/icons/TC-Thonon-Squash-Logo.png">
   <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
 
@@ -317,7 +317,7 @@
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker
-          .register("../service-worker.js")
+          .register("/Squash/service-worker.js")
           .catch(error => {
             console.error(
               "Erreur Service Worker :",

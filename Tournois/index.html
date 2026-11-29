@@ -37,6 +37,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans
   </style>
   <link rel="stylesheet" href="/Squash/shared/navigation.css">
   <script src="/Squash/shared/navigation.js" defer></script>
+  <link rel="manifest" href="/Squash/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/Squash/Mini-Ligue/assets/icons/icon-192.png">
 </head>
 <body>
   <div id="site-navigation"></div>
@@ -48,5 +50,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans
     <div class="footer">TC Thonon Squash · Tournois</div>
   </main>
   
+<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/Squash/service-worker.js").catch(console.warn));</script>
 </body>
 </html>

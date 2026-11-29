@@ -1,0 +1,26 @@
+{
+  "id": "/Squash/Mini-Ligue/",
+  "name": "TC Thonon Squash",
+  "short_name": "Squash",
+  "description": "Mini-Ligue et tournois du TC Thonon Squash",
+  "lang": "fr",
+  "start_url": "/Squash/",
+  "scope": "/Squash/",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "/Squash/Mini-Ligue/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Squash/Mini-Ligue/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

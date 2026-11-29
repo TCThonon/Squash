@@ -37,6 +37,8 @@
     }
     @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
   </style>
+  <link rel="manifest" href="/Squash/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/Squash/Mini-Ligue/assets/icons/icon-192.png">
 </head>
 <body>
   <header class="topbar">
@@ -64,5 +66,6 @@
     </nav>
     <footer class="footer">TC Thonon Squash</footer>
   </main>
+<script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/Squash/service-worker.js").catch(console.warn));</script>
 </body>
 </html>
