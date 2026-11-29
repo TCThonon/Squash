@@ -960,7 +960,7 @@
   </style>
 
 
-<title>Mini-Ligue — Saisie TEST</title>
+<title>Mini-Ligue — Saisie</title>
 </head>
 
 
@@ -1540,11 +1540,11 @@
 <script>
 
 // Adaptateur PWA : conserve le JavaScript original et ses validations locales.
-const API_SAISIE_TEST = "https://script.google.com/macros/s/AKfycbxZ6FPwZuA0xFr4l2AnE7hMDWIjV-nxvFnVMwsnCZph84YWpUifkJ-6VMDChBOErWtQRg/exec";
+const API_SAISIE = "https://script.google.com/macros/s/AKfycbxZ6FPwZuA0xFr4l2AnE7hMDWIjV-nxvFnVMwsnCZph84YWpUifkJ-6VMDChBOErWtQRg/exec";
 const attente = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function apiGet(params) {
   if (!navigator.onLine) throw new Error("Connexion Internet nécessaire pour la saisie.");
-  const u = new URL(API_SAISIE_TEST);
+  const u = new URL(API_SAISIE);
   Object.entries(params).forEach(([k,v]) => u.searchParams.set(k,v));
   const response = await fetch(u.toString(), {cache:"no-store"});
   if (!response.ok) throw new Error("API inaccessible : HTTP " + response.status);
@@ -1555,7 +1555,7 @@ async function soumettrePwa(matchId, jeux, email, forfait) {
   const receipt = crypto.randomUUID();
   const params = new URLSearchParams({action:"soumettre",matchId:String(matchId),jeux:JSON.stringify(jeux),email,forfait,receipt});
   // Réponse POST opaque ; ne jamais conclure au succès à ce stade.
-  await fetch(API_SAISIE_TEST,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params});
+  await fetch(API_SAISIE,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params});
   for (let i=0;i<15;i++) {
     await attente(i<4?900:1600);
     try {
@@ -1570,7 +1570,7 @@ async function soumettrePwa(matchId, jeux, email, forfait) {
   throw new Error("Confirmation non reçue. Vérifie ValidationForm avant toute nouvelle tentative pour éviter un doublon.");
 }
 // Cache local des matchs : ne contient aucune adresse e-mail ni aucun score saisi.
-const MATCHS_CACHE_KEY = "tc-thonon-saisie-matchs-test-v1";
+const MATCHS_CACHE_KEY = "tc-thonon-saisie-matchs-prod-v1";
 let listeHorsLigne = false;
 function lireMatchsCache() {
   try {
@@ -3731,4 +3731,3 @@ chargerMatchs();
 
 
 </html>
-
