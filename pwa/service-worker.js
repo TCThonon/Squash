@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "tc-thonon-pwa-v19";
+const CACHE_NAME = "tc-thonon-pwa-v20";
 const BASE = "/Mini-Ligue/pwa/";
 
 const FILES_TO_CACHE = [
