@@ -7,17 +7,10 @@
         content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f17">
 
-  <title>TC Thonon Squash - Mini-Ligue</title>
+  <title>TC Thonon Squash - Tournois</title>
 
-  <!-- Configuration PWA -->
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" href="./assets/icons/TC-Thonon-Squash-Logo.png">
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
-
-  <meta name="apple-mobile-web-app-capable"
-        content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style"
-        content="black-translucent">
+  <link rel="icon" type="image/png"
+        href="../../Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png">
 
   <style>
     * {
@@ -33,7 +26,6 @@
       line-height: 1.6;
     }
 
-    /* Bandeau supérieur */
     .ml-topbar {
       background: #0b0f17;
       color: #fff;
@@ -53,19 +45,18 @@
       flex: 1;
     }
 
-    .ml-brand {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      opacity: .72;
-    }
-
     .ml-title {
-      margin: 6px 0 0;
+      margin: 0;
       font-size: clamp(23px, 3.2vw, 42px);
       line-height: 1.12;
       letter-spacing: -.03em;
+    }
+
+    .ml-subtitle {
+      margin-top: 6px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #cbd5e1;
     }
 
     .ml-logo {
@@ -75,7 +66,48 @@
       flex-shrink: 0;
     }
 
-    /* Navigation */
+    /* Menu principal */
+    .module-nav {
+      background: #1e293b;
+      padding: 12px 28px;
+    }
+
+    .module-nav-inner {
+      max-width: 1450px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .module-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background: #334155;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      transition: background .15s ease;
+    }
+
+    .module-nav-btn:hover {
+      background: #475569;
+    }
+
+    .module-nav-btn.active {
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
+    }
+
+    /* Sous-menu Tournois */
     .ml-nav {
       background: #fff;
       border-bottom: 1px solid #dbe3ec;
@@ -86,8 +118,7 @@
       max-width: 1450px;
       margin: auto;
       display: grid;
-      grid-template-columns:
-        repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(1, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -102,25 +133,29 @@
       border-radius: 10px;
       background: #f1f5f9;
       color: #334155;
-      font-family: inherit;
       font-size: 13px;
       font-weight: 800;
       line-height: 1.3;
       text-align: center;
       text-decoration: none;
-      transition: background .15s ease;
     }
 
     .ml-nav-btn:hover {
       background: #e2e8f0;
     }
 
-    .ml-nav-btn:focus-visible {
+    .ml-nav-btn.active {
+      background: #111827;
+      border-color: #111827;
+      color: #fff;
+    }
+
+    .ml-nav-btn:focus-visible,
+    .module-nav-btn:focus-visible {
       outline: 2px solid #2563eb;
       outline-offset: 3px;
     }
 
-    /* Accueil */
     .app {
       width: 100%;
       max-width: 760px;
@@ -129,29 +164,20 @@
     }
 
     .card {
-      background: white;
+      background: #fff;
       border-radius: 18px;
-      padding: 60px 26px;
+      padding: 26px;
       box-shadow: 0 7px 25px rgba(0,0,0,.08);
-      text-align: center;
     }
 
-    .home-title {
-      margin: 0;
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.25;
-      letter-spacing: -.03em;
-      color: #0f172a;
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
     }
 
-    /* Image centrale de l'accueil */
-    .home-image {
-      display: block;
-      width: 100%;
-      max-width: 600px;
-      height: auto;
-      margin: 0 auto;
-      object-fit: contain;
+    p {
+      font-size: 15px;
+      color: #334155;
     }
 
     .footer {
@@ -161,15 +187,6 @@
       font-size: 12px;
     }
 
-    /* Tablettes */
-    @media (min-width: 621px) and (max-width: 950px) {
-      .ml-nav-inner {
-        grid-template-columns:
-          repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    /* Mobiles */
     @media (max-width: 620px) {
       .ml-topbar {
         padding: 16px 14px;
@@ -177,6 +194,10 @@
 
       .ml-title {
         font-size: 23px;
+      }
+
+      .ml-subtitle {
+        font-size: 16px;
       }
 
       .ml-logo {
@@ -188,19 +209,26 @@
         gap: 12px;
       }
 
+      .module-nav {
+        padding: 10px 14px;
+      }
+
+      .module-nav-inner {
+        gap: 8px;
+      }
+
+      .module-nav-btn {
+        min-height: 44px;
+        font-size: 14px;
+        padding: 10px 7px;
+      }
+
       .ml-nav {
         padding: 12px 14px;
       }
 
-      .ml-nav-inner {
-        grid-template-columns:
-          repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
       .ml-nav-btn {
         font-size: 12px;
-        padding: 10px 7px;
       }
 
       .app {
@@ -208,7 +236,7 @@
       }
 
       .card {
-        padding: 55px 17px;
+        padding: 20px 17px;
       }
     }
   </style>
@@ -219,85 +247,78 @@
   <!-- HEADER -->
   <header class="ml-topbar">
     <div class="ml-header-main">
+
       <div class="ml-header-text">
-        <div class="ml-brand">
-          TC Thonon Squash
-        </div>
         <h1 class="ml-title">
-          Mini-Ligue
+          TC Thonon Squash
         </h1>
+
+        <div class="ml-subtitle">
+          Tournois
+        </div>
       </div>
 
       <img
         class="ml-logo"
-        src="./assets/icons/TC-Thonon-Squash-Logo.png"
+        src="../../Mini-Ligue/assets/icons/TC-Thonon-Squash-Logo.png"
         alt="TC Thonon Squash">
+
     </div>
   </header>
 
-  <!-- NAVIGATION -->
-  <nav class="ml-nav"
-       aria-label="Navigation Mini-Ligue">
+  <!-- MENU PRINCIPAL -->
+  <nav class="module-nav"
+       aria-label="Navigation principale">
 
-    <div class="ml-nav-inner">
+    <div class="module-nav-inner">
 
-      <a class="ml-nav-btn" href="./">
-        🏠 Accueil
+      <a class="module-nav-btn"
+         href="../../Mini-Ligue/">
+        🏆 Mini-Ligue
       </a>
 
-      <a class="ml-nav-btn" href="./Infos/">
-        ℹ️ Infos
-      </a>
-
-      <a class="ml-nav-btn" href="./Dashboards/">
-        📊 Voir classements &amp; résultats
-      </a>
-
-      <a class="ml-nav-btn" href="./Saisie/">
-        ✏️ Saisir un résultat
-      </a>
-
-      <a class="ml-nav-btn" href="./SignInSignOut/">
-        👤 S'inscrire / Se désinscrire
-      </a>
-
-      <a class="ml-nav-btn" href="./RGPD/">
-        🛡️ RGPD
+      <a class="module-nav-btn active"
+         aria-current="true"
+         href="./">
+        🎾 Tournois
       </a>
 
     </div>
   </nav>
 
-  <!-- ACCUEIL -->
+  <!-- SOUS-MENU TOURNOIS -->
+  <nav class="ml-nav"
+       aria-label="Navigation Tournois">
+
+    <div class="ml-nav-inner">
+
+      <a class="ml-nav-btn active"
+         aria-current="page"
+         href="./">
+        ℹ️ Infos
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- CONTENU -->
   <main class="app">
     <div class="card">
-      <img
-        class="home-image"
-        src="./assets/images/home.png"
-        alt="TC Thonon Squash - Mini-Ligue"
-      >
+
+      <h2>Tournois internes</h2>
+
+      <p>
+        Retrouvez prochainement les informations
+        relatives aux tournois internes et aux
+        événements organisés par le TC Thonon Squash.
+      </p>
+
     </div>
 
     <div class="footer">
-      TC Thonon Squash · Mini-Ligue
+      TC Thonon Squash · Tournois
     </div>
   </main>
-
-  <!-- SERVICE WORKER -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker
-          .register("./service-worker.js")
-          .catch(error => {
-            console.error(
-              "Erreur Service Worker :",
-              error
-            );
-          });
-      });
-    }
-  </script>
 
 </body>
 </html>
