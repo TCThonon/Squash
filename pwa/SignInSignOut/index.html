@@ -85,14 +85,14 @@
     const res = await fetch(url, {cache: 'no-store', redirect: 'follow'});
     if (!res.ok) throw new Error('Statut HTTP ' + res.status);
     const data = await res.json();
-    if (!data.success || data.environnement !== 'TEST') throw new Error('Réponse de statut invalide.');
+    if (!data.success || data.environnement !== 'PROD') throw new Error('Réponse de statut invalide.');
     return data.recorded === true;
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting || !form.reportValidity()) return;
     if (!navigator.onLine) { onlineState(); return; }
-    if (API_URL.includes('PLACEHOLDER')) { showMessage('Configuration incomplète : renseigner l’URL de l’API TEST dans index.html.', 'error'); return; }
+    if (API_URL.includes('PLACEHOLDER')) { showMessage('Configuration incomplète : renseigner l’URL de l’API dans index.html.', 'error'); return; }
     submitting = true;
     button.disabled = true;
     button.textContent = 'Envoi en cours…';
